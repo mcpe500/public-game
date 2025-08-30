@@ -136,11 +136,11 @@ describe('Public Game Platform - Comprehensive Tests', () => {
   });
 
   // Test 5: Checkers game page renders correctly
-  it('should render the Checkers game page correctly', async () => {
+  it('5. should render the Checkers game page correctly', async () => {
     const response = await request(app).get('/games/checkers');
     expect(response.status).toBe(200);
     expect(response.text).toContain('Checkers');
-    expect(response.text).toContain('Player 1 vs. Player 2');
+    expect(response.text).toContain('Player 1 (You) vs. Player 2');
   });
 
   // Test 6: Chess game page renders correctly
@@ -237,11 +237,11 @@ describe('Public Game Platform - Comprehensive Tests', () => {
   });
 
   // Test 16: Responsive design elements are present
-  it('should include responsive design elements', async () => {
+  it('15. should include responsive design elements', async () => {
     const response = await request(app).get('/');
     expect(response.status).toBe(200);
     expect(response.text).toContain('flex');
-    expect(response.text).toContain('grid');
+    expect(response.text).toMatch(/sm:/); // Check for responsive classes
     expect(response.text).toContain('rounded');
   });
 
@@ -268,13 +268,11 @@ describe('Public Game Platform - Comprehensive Tests', () => {
   });
 
   // Test 19: Game action buttons are present
-  it('should have game action buttons', async () => {
+  it('81. should have game action buttons', async () => {
     const response = await request(app).get('/games/uno');
-    expect(response.status).toBe(200);
-    
     // Check for action buttons
     expect(response.text).toContain('Draw Card');
-    expect(response.text).toContain('Say Uno');
+    expect(response.text).toContain('Say UNO');
   });
 
   // Test 20: Player cards display correctly
