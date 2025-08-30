@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Game - Multiplayer Game Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Public Game</h1>
+            <nav>
+                <button id="loginBtn">Login</button>
+                <button id="registerBtn">Register</button>
+                <button id="profileBtn" style="display:none;">Profile</button>
+                <button id="logoutBtn" style="display:none;">Logout</button>
+            </nav>
+        </header>
+
+        <main>
+            <div id="authSection" class="section">
+                <h2>Authentication</h2>
+                <div id="loginForm" class="form" style="display:none;">
+                    <h3>Login</h3>
+                    <input type="text" id="loginUsername" placeholder="Username" />
+                    <input type="password" id="loginPassword" placeholder="Password" />
+                    <button id="submitLogin">Login</button>
+                </div>
+                
+                <div id="registerForm" class="form" style="display:none;">
+                    <h3>Register</h3>
+                    <input type="text" id="registerUsername" placeholder="Username" />
+                    <input type="email" id="registerEmail" placeholder="Email" />
+                    <input type="password" id="registerPassword" placeholder="Password" />
+                    <button id="submitRegister">Register</button>
+                </div>
+            </div>
+
+            <div id="profileSection" class="section" style="display:none;">
+                <h2>User Profile</h2>
+                <div id="profileInfo"></div>
+                <div id="leaderboard">
+                    <h3>Leaderboard</h3>
+                    <ul id="leaderboardList"></ul>
+                </div>
+            </div>
+
+            <div id="gamesSection" class="section" style="display:none;">
+                <h2>Games</h2>
+                <div id="createGameForm">
+                    <h3>Create New Game</h3>
+                    <select id="gameType">
+                        <option value="uno">UNO</option>
+                        <option value="chess">Chess</option>
+                        <option value="checkers">Checkers</option>
+                        <option value="wolf">Wolf Game</option>
+                        <option value="coup">Coup</option>
+                    </select>
+                    <input type="text" id="playerNames" placeholder="Player names (comma separated)" />
+                    <button id="createGameBtn">Create Game</button>
+                </div>
+                
+                <div id="gameList">
+                    <h3>Your Games</h3>
+                    <ul id="gamesList"></ul>
+                </div>
+            </div>
+
+            <div id="gameSection" class="section" style="display:none;">
+                <h2 id="gameTitle">Game</h2>
+                <div id="gameBoard"></div>
+                <div id="gameControls"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Public Game Platform</p>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

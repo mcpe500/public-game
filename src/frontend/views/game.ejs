@@ -1,0 +1,325 @@
+<div class="container">
+    <h2>Game: <%= game.type.toUpperCase() %></h2>
+    
+    <div class="game-container">
+        <div class="game-info">
+            <p>Status: <%= game.status %></p>
+            <p>Players: <%= game.players.join(', ') %></p>
+            <p>Current Player: <%= game.currentPlayer %></p>
+        </div>
+        
+        <div id="game-board" class="game-board">
+            <!-- Game board will be rendered here based on game type -->
+            <p>Loading game board...</p>
+        </div>
+        
+        <div id="game-controls" class="game-controls">
+            <!-- Game controls will be rendered here -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Initialize game when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Game state and socket connection
+    let socket = null;
+    // We'll get the game data from the server via AJAX
+    
+    // Initialize game
+    function initGame() {
+        // Connect to socket
+        socket = io();
+        
+        // Join game room
+        socket.emit('joinGame', '<%= game.id %>');
+        
+        // Listen for game updates
+        socket.on('gameUpdate', (gameState) => {
+            renderGameBoard(gameState);
+        });
+        
+        // Listen for errors
+        socket.on('error', (error) => {
+            alert('Error: ' + error.message);
+        });
+        
+        // Load initial game state
+        fetch('/api/games/<%= game.id %>')
+            .then(response => response.json())
+            .then(data => {
+                renderGameBoard(data);
+            })
+            .catch(error => {
+                console.error('Error loading game:', error);
+            });
+    }
+    
+    // Render game board based on game type
+    function renderGameBoard(currentGame) {
+        const gameBoard = document.getElementById('game-board');
+        const gameControls = document.getElementById('game-controls');
+        
+        switch (currentGame.type) {
+            case 'uno':
+                renderUnoBoard(gameBoard, gameControls, currentGame);
+                break;
+            case 'chess':
+                renderChessBoard(gameBoard, gameControls, currentGame);
+                break;
+            case 'checkers':
+                renderCheckersBoard(gameBoard, gameControls, currentGame);
+                break;
+            case 'wolf':
+                renderWolfBoard(gameBoard, gameControls, currentGame);
+                break;
+            case 'coup':
+                renderCoupBoard(gameBoard, gameControls, currentGame);
+                break;
+            default:
+                gameBoard.innerHTML = '<p>Game not implemented yet</p>';
+        }
+    }
+    
+    // Render UNO board
+    function renderUnoBoard(gameBoard, gameControls, currentGame) {
+        let boardHTML = '<h3>UNO Game</h3>';
+        boardHTML += `<p>Current Player: ${currentGame.currentPlayer}</p>`;
+        
+        if (currentGame.discardPile && currentGame.discardPile.length > 0) {
+            const topCard = currentGame.discardPile[currentGame.discardPile.length - 1];
+            boardHTML += `<p>Discard Pile: ${topCard.color} ${topCard.number || topCard.special || topCard.wild}</p>`;
+        }
+        
+        // Player's hand
+        if (currentGame.hands && currentGame.hands['<%= user.username %>']) {
+            boardHTML += '<div class="player-hand"><h4>Your Hand</h4>';
+            currentGame.hands['<%= user.username %>'].forEach((card, index) => {
+                boardHTML += `<div class="card" style="background-color: ${card.color}; color: white;" onclick="playCard(${index})">
+                    ${card.number || card.special || card.wild}
+                </div>`;
+            });
+            boardHTML += '</div>';
+        }
+        
+        gameBoard.innerHTML = boardHTML;
+        
+        // Controls
+        gameControls.innerHTML = `
+            <button class="btn secondary" onclick="drawCard()">Draw Card</button>
+        `;
+    }
+    
+    // Render Chess board
+    function renderChessBoard(gameBoard, gameControls, currentGame) {
+        let boardHTML = '<h3>Chess Game</h3>';
+        boardHTML += `<p>Current Player: ${currentGame.currentPlayer}</p>`;
+        boardHTML += '<div class="chess-board">';
+        
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 8; col++) {
+                const piece = currentGame.board[row][col];
+                const isBlack = (row + col) % 2 === 1;
+                const bgColor = isBlack ? '#5d4037' : '#ffecb3';
+                const color = isBlack ? 'white' : 'black';
+                
+                boardHTML += `<div class="square" style="background-color: ${bgColor}; color: ${color};" 
+                    onclick="selectSquare(${row}, ${col})" id="square-${row}-${col}">`;
+                
+                if (piece) {
+                    boardHTML += piece.type.charAt(0).toUpperCase();
+                }
+                
+                boardHTML += '</div>';
+            }
+            boardHTML += '<br>';
+        }
+        
+        boardHTML += '</div>';
+        gameBoard.innerHTML = boardHTML;
+        gameControls.innerHTML = '';
+    }
+    
+    // Render Checkers board
+    function renderCheckersBoard(gameBoard, gameControls, currentGame) {
+        let boardHTML = '<h3>Checkers Game</h3>';
+        boardHTML += `<p>Current Player: ${currentGame.currentPlayer}</p>`;
+        boardHTML += '<div class="checkers-board">';
+        
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 8; col++) {
+                const piece = currentGame.board[row][col];
+                const isBlack = (row + col) % 2 === 1;
+                const bgColor = isBlack ? '#5d4037' : '#ffecb3';
+                const color = isBlack ? 'white' : 'black';
+                
+                boardHTML += `<div class="square" style="background-color: ${bgColor}; color: ${color};" 
+                    onclick="selectSquare(${row}, ${col})" id="square-${row}-${col}">`;
+                
+                if (piece) {
+                    boardHTML += piece.isKing ? 'K' : 'M';
+                }
+                
+                boardHTML += '</div>';
+            }
+            boardHTML += '<br>';
+        }
+        
+        boardHTML += '</div>';
+        gameBoard.innerHTML = boardHTML;
+        gameControls.innerHTML = '';
+    }
+    
+    // Render Wolf board
+    function renderWolfBoard(gameBoard, gameControls, currentGame) {
+        let boardHTML = '<h3>Wolf Game</h3>';
+        boardHTML += `<p>Current Player: ${currentGame.currentPlayer}</p>`;
+        boardHTML += '<div class="wolf-board">';
+        
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 8; col++) {
+                const piece = currentGame.board[row][col];
+                const isBlack = (row + col) % 2 === 1;
+                const bgColor = isBlack ? '#5d4037' : '#ffecb3';
+                const color = isBlack ? 'white' : 'black';
+                
+                boardHTML += `<div class="square" style="background-color: ${bgColor}; color: ${color};" 
+                    onclick="selectSquare(${row}, ${col})" id="square-${row}-${col}">`;
+                
+                if (piece) {
+                    boardHTML += piece.type.charAt(0).toUpperCase();
+                }
+                
+                boardHTML += '</div>';
+            }
+            boardHTML += '<br>';
+        }
+        
+        boardHTML += '</div>';
+        gameBoard.innerHTML = boardHTML;
+        gameControls.innerHTML = '';
+    }
+    
+    // Render Coup board
+    function renderCoupBoard(gameBoard, gameControls, currentGame) {
+        let boardHTML = '<h3>Coup Game</h3>';
+        
+        // Display player states
+        boardHTML += '<div class="coup-players">';
+        for (const player in currentGame.playerStates) {
+            const state = currentGame.playerStates[player];
+            boardHTML += `
+                <div class="player-state ${player === currentGame.currentPlayer ? 'current' : ''}">
+                    <h4>${player} ${player === currentGame.currentPlayer ? '(Current)' : ''}</h4>
+                    <p>Coins: ${state.coins}</p>
+                    <p>Status: ${state.alive ? 'Alive' : 'Eliminated'}</p>
+                    <p>Cards: ${state.cards.length}</p>
+                </div>
+            `;
+        }
+        boardHTML += '</div>';
+        
+        gameBoard.innerHTML = boardHTML;
+        
+        // Action buttons for current player
+        if (currentGame.currentPlayer === '<%= user.username %>') {
+            gameControls.innerHTML = `
+                <div class="coup-actions">
+                    <h4>Your Turn - Choose Action:</h4>
+                    <button class="btn secondary" onclick="makeCoupMove('income')">Income (+1 coin)</button>
+                    <button class="btn secondary" onclick="makeCoupMove('foreign_aid')">Foreign Aid (+2 coins)</button>
+                    <button class="btn secondary" onclick="makeCoupMove('tax')">Tax (Duke: +3 coins)</button>
+                    <button class="btn secondary" onclick="makeCoupMove('assassinate')">Assassinate (3 coins)</button>
+                    <button class="btn secondary" onclick="makeCoupMove('steal')">Steal (Captain: 2 coins from target)</button>
+                    <button class="btn secondary" onclick="makeCoupMove('exchange')">Exchange (Ambassador: draw 2 cards)</button>
+                    <button class="btn primary" onclick="makeCoupMove('coup')">Coup (7 coins - eliminate target)</button>
+                </div>
+            `;
+        } else {
+            gameControls.innerHTML = '<p>Waiting for your turn...</p>';
+        }
+    }
+    
+    // Play a card (UNO)
+    function playCard(cardIndex) {
+        // Get current game state first
+        fetch('/api/games/<%= game.id %>')
+            .then(response => response.json())
+            .then(currentGame => {
+                if (currentGame.currentPlayer !== '<%= user.username %>') {
+                    alert('Not your turn!');
+                    return;
+                }
+                
+                const card = currentGame.hands['<%= user.username %>'][cardIndex];
+                socket.emit('makeMove', {
+                    gameId: '<%= game.id %>',
+                    move: {
+                        player: '<%= user.username %>',
+                        card: card,
+                        color: card.color // For wild cards, this would need to be selected
+                    }
+                });
+            });
+    }
+    
+    // Draw a card (UNO)
+    function drawCard() {
+        // Get current game state first
+        fetch('/api/games/<%= game.id %>')
+            .then(response => response.json())
+            .then(currentGame => {
+                if (currentGame.currentPlayer !== '<%= user.username %>') {
+                    alert('Not your turn!');
+                    return;
+                }
+                
+                socket.emit('makeMove', {
+                    gameId: '<%= game.id %>',
+                    move: {
+                        player: '<%= user.username %>',
+                        card: null // Indicates drawing a card
+                    }
+                });
+            });
+    }
+    
+    // Select a square (Chess/Checkers/Wolf)
+    function selectSquare(row, col) {
+        // This would need to be implemented based on the specific game rules
+        console.log(`Selected square: ${row}, ${col}`);
+    }
+    
+    // Make a move in Coup
+    function makeCoupMove(action) {
+        // Get current game state first
+        fetch('/api/games/<%= game.id %>')
+            .then(response => response.json())
+            .then(currentGame => {
+                if (currentGame.currentPlayer !== '<%= user.username %>') {
+                    alert('Not your turn!');
+                    return;
+                }
+                
+                // For actions that require a target, we'll prompt for it
+                let target = null;
+                if (['assassinate', 'steal', 'coup'].includes(action)) {
+                    target = prompt('Enter target player name:');
+                    if (!target) return;
+                }
+                
+                socket.emit('makeMove', {
+                    gameId: '<%= game.id %>',
+                    move: {
+                        player: '<%= user.username %>',
+                        action: action,
+                        target: target
+                    }
+                });
+            });
+    }
+    
+    // Initialize game
+    initGame();
+});
+</script>

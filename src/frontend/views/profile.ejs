@@ -1,0 +1,83 @@
+<div class="container">
+    <h2>User Profile</h2>
+    
+    <div class="profile-info">
+        <div class="profile-card">
+            <h3>User Information</h3>
+            <p><strong>Username:</strong> <%= user.username %></p>
+            <p><strong>Email:</strong> <%= user.email %></p>
+            <p><strong>Points:</strong> <%= user.points %></p>
+            <p><strong>Level:</strong> <%= user.level %></p>
+            <p><strong>Member Since:</strong> <%= new Date(user.createdAt).toLocaleDateString() %></p>
+        </div>
+        
+        <div class="profile-card">
+            <h3>Badges</h3>
+            <% if (user.badges && user.badges.length > 0) { %>
+                <div class="badges">
+                    <% user.badges.forEach(function(badge) { %>
+                        <span class="badge"><%= badge.name %></span>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <p>No badges earned yet</p>
+            <% } %>
+        </div>
+        
+        <div class="profile-card">
+            <h3>Game History</h3>
+            <% if (user.gameHistory && user.gameHistory.length > 0) { %>
+                <ul class="game-history">
+                    <% user.gameHistory.slice(0, 10).forEach(function(game) { %>
+                        <li>
+                            <span class="game-type"><%= game.gameType %></span>
+                            <span class="game-result <%= game.result %>"><%= game.result %></span>
+                            <span class="points">+<%= game.pointsEarned %> points</span>
+                            <span class="date"><%= new Date(game.timestamp).toLocaleDateString() %></span>
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No games played yet</p>
+            <% } %>
+        </div>
+    </div>
+    
+    <div class="leaderboard">
+        <h3>Leaderboard</h3>
+        <div id="leaderboard-content">
+            <!-- Leaderboard will be loaded via AJAX -->
+            <p>Loading leaderboard...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Load leaderboard data
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/api/users/leaderboard')
+        .then(response => response.json())
+        .then(data => {
+            const leaderboardContent = document.getElementById('leaderboard-content');
+            if (data.length > 0) {
+                let html = '<ol>';
+                data.forEach((user, index) => {
+                    html += `<li>
+                        <span class="rank">${index + 1}</span>
+                        <span class="username">${user.username}</span>
+                        <span class="points">${user.points} points</span>
+                        <span class="level">Level ${user.level}</span>
+                    </li>`;
+                });
+                html += '</ol>';
+                leaderboardContent.innerHTML = html;
+            } else {
+                leaderboardContent.innerHTML = '<p>No leaderboard data available</p>';
+            }
+        })
+        .catch(error => {
+            console.error('Error loading leaderboard:', error);
+            document.getElementById('leaderboard-content').innerHTML = '<p>Error loading leaderboard</p>';
+        });
+});
+</script>

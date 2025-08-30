@@ -1,0 +1,36 @@
+{
+  "name": "public-game",
+  "version": "1.0.0",
+  "description": "A fullstack Node.js Express application for playing multiple games with a custom JSON database engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node src/backend/server.js",
+    "dev": "nodemon src/backend/server.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "games",
+    "express",
+    "nodejs",
+    "json-database"
+  ],
+  "author": "Kilo Code",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-ejs-layouts": "^2.5.1",
+    "jsonwebtoken": "^9.0.1",
+    "socket.io": "^4.7.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.6.2",
+    "nodemon": "^3.0.1",
+    "supertest": "^7.1.4"
+  }
+}

@@ -1,0 +1,91 @@
+<div class="flex flex-col min-h-screen bg-[#111714]">
+  <!-- Header -->
+  <div class="flex items-center bg-[#111714] p-4 pb-2 justify-between">
+    <a href="/games" class="text-white flex size-12 shrink-0 items-center" data-icon="ArrowLeft" data-size="24px" data-weight="regular">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+      </svg>
+    </a>
+    <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">UNO</h2>
+    <div class="size-12 shrink-0"></div>
+  </div>
+
+  <!-- Player List -->
+  <div class="flex flex-col gap-2 bg-[#111714] px-4 py-2">
+    <div class="flex items-center gap-4 bg-[#29382f] px-4 py-3 rounded-lg">
+      <p class="text-white text-base font-normal leading-normal flex-1 truncate">You</p>
+      <div class="shrink-0"><p class="text-white text-base font-normal leading-normal">7 cards</p></div>
+    </div>
+    <div class="flex items-center gap-4 bg-[#29382f] px-4 py-3 rounded-lg">
+      <p class="text-white text-base font-normal leading-normal flex-1 truncate">Player 2</p>
+      <div class="shrink-0"><p class="text-white text-base font-normal leading-normal">7 cards</p></div>
+    </div>
+    <div class="flex items-center gap-4 bg-[#29382f] px-4 py-3 rounded-lg">
+      <p class="text-white text-base font-normal leading-normal flex-1 truncate">Player 3</p>
+      <div class="shrink-0"><p class="text-white text-base font-normal leading-normal">Waiting</p></div>
+    </div>
+    <div class="flex items-center gap-4 bg-[#29382f] px-4 py-3 rounded-lg">
+      <p class="text-white text-base font-normal leading-normal flex-1 truncate">Player 4</p>
+      <div class="shrink-0"><p class="text-white text-base font-normal leading-normal">5 cards</p></div>
+    </div>
+  </div>
+
+  <!-- Game Area -->
+  <div class="flex-1 flex flex-col p-4 gap-6">
+    <div class="flex flex-col items-center justify-center rounded-xl bg-[#29382f] p-4">
+      <div class="w-full max-w-md aspect-video bg-cover bg-center rounded-lg mb-4"
+           style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACB6e0E3ltVbJvpi_ZSpo999_t076LGxrc_rZkC8QPld_TuyaDpv06WbbCJm1e7OdG3q042IS6iiWJUwbfW9cKWlNv8aOdSGo8hx6nOESjUFw9_v3GnbYXeq7BOgZb4o27B_6sPzRmE9jazZ32AWzjkE_F3951uMXLck6FFbqnkEjsw24oyXel8WMuJXaR3lh5pjdwIB3ikSqTt2victsVNdYkTSF_PObUcsgKAHbf-spv2vYbammd4Ln9kLtMQRRBZn6m5oNL858");'>
+      </div>
+      <div class="text-center">
+        <p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Red 7</p>
+        <p class="text-[#9eb7a8] text-base font-normal leading-normal">Discard Pile</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="flex flex-col gap-3 px-4 py-3">
+    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[#38e07b] text-[#111714] text-sm font-bold leading-normal tracking-[0.015em] w-full">
+      <span class="truncate">Draw Card</span>
+    </button>
+    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[#29382f] text-white text-sm font-bold leading-normal tracking-[0.015em] w-full">
+      <span class="truncate">Say UNO</span>
+    </button>
+  </div>
+
+  <!-- Player Cards -->
+  <div class="flex overflow-x-auto py-4 px-2 [-ms-scrollbar-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div class="flex items-stretch gap-3 min-w-max px-2">
+      <div class="flex flex-col items-center gap-2 min-w-[100px]">
+        <div class="w-full aspect-[2/3] bg-cover bg-center rounded-lg"
+             style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpwvvJprGXcecOR5H9YUqSeJXvLOJUk8R3BNws01xbhttdTSAPnSUe68AZ23urlO3O78bEXclir68DEi4ZH9mLRDCiGhhXanTh0tYPz0fa17SbjTt1wPYqMdTYbEYY8fpLZ4XbAEk196lsxq9qhaMBU0bAh1l2-OhO0mUskiyivDGxCRxAlimacCuJBxTesYuXP6MSVCNZlu4s75l8tPCl2mINDk36RWHDwQLcsMQxeWVk3KO7AveyXRbbcTbGWUPREPfKVt8lAxg");'>
+        </div>
+        <p class="text-white text-sm font-medium leading-normal">Blue 2</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 min-w-[100px]">
+        <div class="w-full aspect-[2/3] bg-cover bg-center rounded-lg"
+             style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmHvimNzAsBILDsv57EG9t_P0xqSS1OC99qrz1oIyCKIHYYSBGrZmbjd7s7PA7R4848OMVfSs0laA-vULrZxaCKLFYX5WrK1sKJk6rpDHpAVNlQFTF6mZg2stzdBc1jRByaRAtabAQCnlWy0qzqdclxXEbEwzW64RbqWS7iNnJcnOLH5vIHuioMIqi_31zS29kWzY-rk0-W8Q2uEJbK8nRbKPCtsHvBavGvh-1exnJa5j0HHvlTxKycFyuZIUYGdGVhmNYMUbQwRs");'>
+        </div>
+        <p class="text-white text-sm font-medium leading-normal">Yellow Skip</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 min-w-[100px]">
+        <div class="w-full aspect-[2/3] bg-cover bg-center rounded-lg"
+             style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWHFVAu1JhD_MtW_nysfROmegHiZiSkB_PlY2jSsQs104Lg7u37l5Q88R1nSrsl1ojz7qeFqX1YqxRvSaUH_2EhSwhKd4fYPsTcEVdkfyy46bLB3mqDrzF4RKS9x6m4Wo6Dt8M1Ahuox9LQ8fQcDP49TvV4z79WUEA8DPdeJ34VZwpI07Rcwb6crtuu3eNkeFUCDDryB13aEVrLcarXI6IMK_uLakSA65q6j6quGCU6DVYifTiOruR4l6E3xpmgWxVShGuecVKEs8");'>
+        </div>
+        <p class="text-white text-sm font-medium leading-normal">Green 9</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 min-w-[100px]">
+        <div class="w-full aspect-[2/3] bg-cover bg-center rounded-lg"
+             style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzYRkWoFk-o-TmQfeygTrdAmxXk_dzgHI3cxSNg0hWDOgmx2MSdlWlTuBmw0ubjBsjM0VJH8kDUMAgmolTZgNc-B7HzTxTOA4vVA7e-QkwcR2U3I9PacHCHyBecxEtgPVLQZcoGwnt1hfCnFTtPlQUxh3Z1kIS__7ltg-a9S-EhjaqSXv1pYBXY-mMrrW5gW4mjmX9lL7wjhP9pjZzCpNlyy5gBM0NoMUy8FQsWxw02YyLP5e9CM19ChGynSTSxQrXJp1CqUqC5Xc");'>
+        </div>
+        <p class="text-white text-sm font-medium leading-normal">Red Reverse</p>
+      </div>
+      <div class="flex flex-col items-center gap-2 min-w-[100px]">
+        <div class="w-full aspect-[2/3] bg-cover bg-center rounded-lg"
+             style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBbqoMHDG78nn7GaIhG8a_MxCvUwT18NfBzbcM36MU5tJcF_Q1MQoafF9NHuXjfDm-XFAr9tKqKHO6fQPNLadsXpw-iNJZFUODZCvJMKjDbYJBsZ0jNBHS3fGD1TxatXU3upAZe30RSL5YGQ2lmxON8EKsWrXJJy8H4jE0L4dCfxlC4UzKGloEdD3PJxIjTlHkdPMjnm0c031QqMm53OGyl1RhcqH_RByBOoVqICOcajIubfwEumCk9_KxQRPMi-nfZycFrxEdzsbI");'>
+        </div>
+        <p class="text-white text-sm font-medium leading-normal">Wild +4</p>
+      </div>
+    </div>
+  </div>
+</div>

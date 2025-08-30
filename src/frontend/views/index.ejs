@@ -1,0 +1,92 @@
+<div class="flex flex-col min-h-screen bg-[#111714]">
+  <!-- Header -->
+  <div class="flex items-center bg-[#111714] p-4 pb-2 justify-between">
+    <div class="text-white flex size-12 shrink-0 items-center"></div>
+    <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Dashboard</h2>
+    <div class="text-white flex size-12 shrink-0 items-center justify-end">
+      <% if (user) { %>
+        <div class="flex items-center gap-2">
+          <span class="text-white text-sm hidden sm:inline"><%= user.username %></span>
+          <a href="/logout" class="text-[#9eb7a8] text-sm">Logout</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-4">
+    <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] mb-4">Welcome to the Public Game Platform</h2>
+    
+    <% if (user) { %>
+      <p class="text-[#9eb7a8] text-base font-normal leading-normal mb-6">Hello, <%= user.username %>! Ready to play some games?</p>
+      
+      <!-- Games Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <a href="/games/uno" class="bg-[#29382f] rounded-lg p-4 hover:bg-[#38e07b] hover:text-[#111714] transition-colors block">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="size-12 rounded-lg bg-[#38e07b] flex items-center justify-center">
+              <span class="text-[#111714] font-bold text-lg">U</span>
+            </div>
+            <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">UNO</h3>
+          </div>
+          <p class="text-[#9eb7a8] text-base font-normal leading-normal">Classic card game for 2-4 players</p>
+        </a>
+        
+        <a href="/games/chess" class="bg-[#29382f] rounded-lg p-4 hover:bg-[#38e07b] hover:text-[#111714] transition-colors block">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="size-12 rounded-lg bg-[#38e07b] flex items-center justify-center">
+              <span class="text-[#111714] font-bold text-lg">C</span>
+            </div>
+            <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Chess</h3>
+          </div>
+          <p class="text-[#9eb7a8] text-base font-normal leading-normal">Traditional strategy board game</p>
+        </a>
+        
+        <a href="/games/checkers" class="bg-[#29382f] rounded-lg p-4 hover:bg-[#38e07b] hover:text-[#111714] transition-colors block">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="size-12 rounded-lg bg-[#38e07b] flex items-center justify-center">
+              <span class="text-[#111714] font-bold text-lg">Ch</span>
+            </div>
+            <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Checkers</h3>
+          </div>
+          <p class="text-[#9eb7a8] text-base font-normal leading-normal">Simple yet strategic board game</p>
+        </a>
+        
+        <a href="/games/wolf" class="bg-[#29382f] rounded-lg p-4 hover:bg-[#38e07b] hover:text-[#111714] transition-colors block">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="size-12 rounded-lg bg-[#38e07b] flex items-center justify-center">
+              <span class="text-[#111714] font-bold text-lg">W</span>
+            </div>
+            <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Wolf Game</h3>
+          </div>
+          <p class="text-[#9eb7a8] text-base font-normal leading-normal">Strategic social deduction game</p>
+        </a>
+        
+        <a href="/games/coup" class="bg-[#29382f] rounded-lg p-4 hover:bg-[#38e07b] hover:text-[#111714] transition-colors block">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="size-12 rounded-lg bg-[#38e07b] flex items-center justify-center">
+              <span class="text-[#111714] font-bold text-lg">C</span>
+            </div>
+            <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Coup</h3>
+          </div>
+          <p class="text-[#9eb7a8] text-base font-normal leading-normal">Bluffing and deduction card game</p>
+        </a>
+      </div>
+      
+      <a href="/profile" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[#29382f] text-white text-sm font-bold leading-normal tracking-[0.015em] w-full max-w-xs mx-auto">
+        <span class="truncate">View Profile</span>
+      </a>
+    <% } else { %>
+      <p class="text-[#9eb7a8] text-base font-normal leading-normal mb-6">Please log in or register to start playing games.</p>
+      
+      <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <a href="/login" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[#38e07b] text-[#111714] text-sm font-bold leading-normal tracking-[0.015em] flex-1">
+          <span class="truncate">Login</span>
+        </a>
+        <a href="/register" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[#29382f] text-white text-sm font-bold leading-normal tracking-[0.015em] flex-1">
+          <span class="truncate">Register</span>
+        </a>
+      </div>
+    <% } %>
+  </div>
+</div>

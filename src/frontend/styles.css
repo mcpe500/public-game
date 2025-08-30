@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+#app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    color: #2c3e50;
+}
+
+nav button {
+    margin-left: 10px;
+    padding: 8px 16px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background-color: #2980b9;
+}
+
+.section {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.form {
+    max-width: 400px;
+    margin: 20px 0;
+}
+
+.form input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.form button {
+    padding: 10px 20px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.form button:hover {
+    background-color: #219653;
+}
+
+#profileInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.profile-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.profile-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 20px;
+    font-size: 0.8em;
+}
+
+#leaderboardList {
+    list-style-type: none;
+}
+
+#leaderboardList li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+#leaderboardList li:nth-child(1) {
+    background-color: #fff9c4;
+    font-weight: bold;
+}
+
+#leaderboardList li:nth-child(2) {
+    background-color: #e3f2fd;
+}
+
+#leaderboardList li:nth-child(3) {
+    background-color: #ffe0b2;
+}
+
+#createGameForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#createGameForm select,
+#createGameForm input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#createGameForm button {
+    padding: 10px 20px;
+    background-color: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#createGameForm button:hover {
+    background-color: #8e44ad;
+}
+
+#gamesList {
+    list-style-type: none;
+}
+
+#gamesList li {
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-actions button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.join-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.join-btn:hover {
+    background-color: #2980b9;
+}
+
+.play-btn {
+    background-color: #27ae60;
+    color: white;
+}
+
+.play-btn:hover {
+    background-color: #219653;
+}
+
+#gameBoard {
+    min-height: 40px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.game-cell {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ddd;
+    text-align: center;
+    line-height: 50px;
+    margin: 2px;
+    vertical-align: top;
+}
+
+.game-cell.black {
+    background-color: #5d4037;
+    color: white;
+}
+
+.game-cell.white {
+    background-color: #ffecb3;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    color: #7f8c8d;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav button {
+        margin: 5px;
+    }
+    
+    #createGameForm {
+        flex-direction: column;
+    }
+    
+    #createGameForm select,
+    #createGameForm input,
+    #createGameForm button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
